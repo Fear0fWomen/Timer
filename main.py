@@ -27,7 +27,7 @@ def tick():
         timer_job = root.after(1000, tick)
     else:
         running = False
-        status_label.config(text="🎁 ¡Recompensa lista!")
+        status_label.config(text="¡Recompensa lista!")
         start_button.config(state="normal")
 
 def start_timer():
@@ -36,12 +36,12 @@ def start_timer():
     if running:
         return
     running = True
-    status_label.config(text="Contando…")
+    status_label.config(text="Juega tranquilo bro")
     start_button.config(state="disabled")
     tick()
 
 def reset_timer():
-    """Reinicia a 1 hora y comienza a contar de nuevo (tu caso al completar misión)."""
+    """Reinicia a 1 hora y comienza a contar de nuevo."""
     global remaining_seconds, running, timer_job
     if timer_job:
         root.after_cancel(timer_job)
@@ -62,8 +62,8 @@ def on_close():
 
 # ===== Interfaz =====
 root = tk.Tk()
-root.title("Once Human Timer ⏱️  (v0.1)")
-root.geometry("360x240")
+root.title("Timer ⏱️  (v0.1)")
+root.geometry("660x340")
 root.resizable(False, False)
 
 title_label = tk.Label(root, text="Temporizador de 1 hora", font=("Segoe UI", 14, "bold"))
@@ -81,7 +81,7 @@ buttons.pack(pady=4)
 start_button = tk.Button(buttons, text="▶ Iniciar", font=("Segoe UI", 11), width=12, command=start_timer)
 start_button.grid(row=0, column=0, padx=6)
 
-reset_button = tk.Button(buttons, text="🔄 Reiniciar (completé misión)", font=("Segoe UI", 11), width=22, command=reset_timer)
+reset_button = tk.Button(buttons, text="🔄 Reiniciar", font=("Segoe UI", 11), width=22, command=reset_timer)
 reset_button.grid(row=0, column=1, padx=6)
 
 root.protocol("WM_DELETE_WINDOW", on_close)
